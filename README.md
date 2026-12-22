@@ -18,17 +18,22 @@ node retest.mjs selftest                        # can this tool be trusted?
 
 Needs a Mac and Node 22 or newer. Each release is downloaded from npm the first time it's used (about 300 MB).
 
-## Results, December 21, 2026
+## Results, December 22, 2026
 
 ### Fixes Anthropic asked people to check
 
-On 112 issues that are still open, a Claude Code engineer says the bug should be fixed in a named release, and usually asks the reporter to check. I could run 19 such requests on a Mac, one of which has since closed.
+On many open issues, a Claude Code engineer says the bug should be fixed in a named release and asks the reporter to check. I could run 32 of those requests on a Mac: 19 on December 21, shown in the chart, and 13 more on December 22. One of the 32 has since closed.
 
-- **16 fixes work**, starting in the release the engineer named.
-- **1 covers half the report.** [#114451](https://github.com/anthropics/claude-code/issues/114451): a tool added while an MCP server starts is now picked up, but a removed tool is still offered to Claude in 2.1.354.
+- **29 fixes work**, starting in the release the engineer named.
+- **1 covers half the report.** [#114451](https://github.com/anthropics/claude-code/issues/114451): a tool added while an MCP server starts is now picked up, but a removed tool is still offered to Claude in 2.1.355.
 - **2 don't fix what was reported.** [#117229](https://github.com/anthropics/claude-code/issues/117229): `claude -p` still returns an empty result when Claude answers, runs a tool, and then has nothing more to say. [#104161](https://github.com/anthropics/claude-code/issues/104161): an Agent SDK run still promises a wakeup and exits.
 
-Thirteen of the 19 had no answer from any user. Five reporters had given a clear answer, and all five agree with these results.
+Two of the 29 leave a smaller bug next to the one they fix, still there in 2.1.355:
+
+- [#117271](https://github.com/anthropics/claude-code/issues/117271): editing a file with mixed line endings no longer touches the other lines. But an edited `\r\n` line in a file that mostly uses `\n` still becomes `\n`. And if a file uses only `\r\n` and its first line is 4,095 characters or longer, one edit still turns every line into `\n`. The engineer had named long first lines as a case that was left; the test adds where it starts.
+- [#98200](https://github.com/anthropics/claude-code/issues/98200): `claude plugin eval --judge-model haiku[1m]` works now. `--judge-model default` still asks for a model called `default`.
+
+Twenty-six of the 32 had no answer from any user. Five reporters had given a clear answer, and all five agree with these results.
 
 ### Open reports, and what the tests add
 
@@ -52,7 +57,7 @@ Because the reply is scripted, anything that differs from it was changed by Clau
 
 ### Can the tool be trusted?
 
-`selftest` takes 31 fixes where Anthropic names the release, and asks whether the bug is there one release earlier and gone on that one. The answer is yes for 30. The exception is #117229, which still happens.
+`selftest` runs the 48 tests where Anthropic names the release, and asks whether the bug is there one release earlier and gone on that one. The answer is yes for 47. The exception is #117229, which still happens.
 
 Raw results are in `results/`.
 
@@ -103,6 +108,7 @@ Every run gets a throwaway home folder and is sealed with `sandbox-exec`: it can
 - Headless Claude Code on macOS only: `claude -p`, the Agent SDK, plugin commands and MCP. It doesn't test the terminal screen, Desktop, VS Code, Windows or Linux.
 - It shows what Claude Code does with a given reply. It can't show how often the real model gives that reply. #117229 needs Claude to stay silent twice, because Claude Code asks once more before it gives up.
 - One run per release can miss a bug that comes and goes. #114408 passed by luck on 2 of 26 broken releases in the chart, and on 16 of 26 when the machine was busy. Its test now runs five times, and one failure counts as broken. On fixed releases it passed 288 of 288 runs.
+- The #98984 tests read the request Claude Code sends. They can't show what Bedrock, Vertex or Mantle do with it.
 - #88172 tests the case the engineer described over a local server. The reporter's own setup, the desktop app over HTTP, isn't covered. #11927 covers one of several cases in its thread.
 - Tests are written by hand from the report, so a wrong test gives a wrong verdict. While tidying this code I gave a folder too long a name and #114454 went from fixed to broken on every release. Comparing against the earlier results caught it.
 

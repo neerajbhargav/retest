@@ -169,5 +169,124 @@
   "first_release_that_works": null,
   "verdict": "still broken",
   "user_answer_in_thread": null
+ },
+ {
+  "issue": 118201,
+  "url": "https://github.com/anthropics/claude-code/issues/118201",
+  "problem": "Git's own files are listed as changes when a project keeps its git data in .bare",
+  "release_named_by_anthropic": "2.1.353",
+  "first_release_that_works": "2.1.353",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 118639,
+  "url": "https://github.com/anthropics/claude-code/issues/118639",
+  "problem": "A plugin's language server never gets the default of a setting",
+  "release_named_by_anthropic": "2.1.288",
+  "first_release_that_works": "2.1.288",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 117271,
+  "url": "https://github.com/anthropics/claude-code/issues/117271",
+  "problem": "Editing one line changes the line endings of others",
+  "release_named_by_anthropic": "2.1.339",
+  "first_release_that_works": "2.1.339",
+  "verdict": "fixed",
+  "user_answer_in_thread": null,
+  "left_over": "Still broken on 2.1.355: an edited Windows line in a mostly Unix file gets a Unix ending, and a first line of 4,095 characters or more turns a whole Windows file into a Unix one"
+ },
+ {
+  "issue": 115140,
+  "url": "https://github.com/anthropics/claude-code/issues/115140",
+  "problem": "One mistyped command runs the shell's not-found helper many times",
+  "release_named_by_anthropic": "2.1.348",
+  "first_release_that_works": "2.1.348",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 108218,
+  "url": "https://github.com/anthropics/claude-code/issues/108218",
+  "problem": "plugin validate passes hooks that can't load",
+  "release_named_by_anthropic": "2.1.349",
+  "first_release_that_works": "2.1.349",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 104714,
+  "url": "https://github.com/anthropics/claude-code/issues/104714",
+  "problem": "A stopped MCP call is reported as over while the server may still be working",
+  "release_named_by_anthropic": "2.1.319",
+  "first_release_that_works": "2.1.319",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 102787,
+  "url": "https://github.com/anthropics/claude-code/issues/102787",
+  "problem": "TaskOutput can't find a task Claude just started",
+  "release_named_by_anthropic": "2.1.277",
+  "first_release_that_works": "2.1.277",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 98984,
+  "url": "https://github.com/anthropics/claude-code/issues/98984",
+  "problem": "--thinking-display is dropped on Bedrock, Vertex and Mantle",
+  "release_named_by_anthropic": "2.1.310",
+  "first_release_that_works": "2.1.310",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 98844,
+  "url": "https://github.com/anthropics/claude-code/issues/98844",
+  "problem": "/code-review doesn't read REVIEW.md",
+  "release_named_by_anthropic": "2.1.333",
+  "first_release_that_works": "2.1.333",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 98200,
+  "url": "https://github.com/anthropics/claude-code/issues/98200",
+  "problem": "plugin eval doesn't understand the judge model haiku[1m]",
+  "release_named_by_anthropic": "2.1.348",
+  "first_release_that_works": "2.1.348",
+  "verdict": "fixed",
+  "user_answer_in_thread": null,
+  "left_over": "Still broken on 2.1.355: --judge-model default asks for a model called default"
+ },
+ {
+  "issue": 97903,
+  "url": "https://github.com/anthropics/claude-code/issues/97903",
+  "problem": "Task updates made at the same time are lost",
+  "release_named_by_anthropic": "2.1.330",
+  "first_release_that_works": "2.1.330",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 92601,
+  "url": "https://github.com/anthropics/claude-code/issues/92601",
+  "problem": "A missing hook script wakes Claude over and over",
+  "release_named_by_anthropic": "2.1.287",
+  "first_release_that_works": "2.1.287",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 87215,
+  "url": "https://github.com/anthropics/claude-code/issues/87215",
+  "problem": "A subagent's history changes when it is woken",
+  "release_named_by_anthropic": "2.1.284",
+  "first_release_that_works": "2.1.284",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
  }
 ]
