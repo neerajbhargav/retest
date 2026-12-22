@@ -37,47 +37,8 @@
   "2.1.354": "2026-12-21"
  },
  "bugs": {
-  "36497": {
-   "title": ".claude/skills edits need approval although documented as exempt",
-   "results": {
-    "2.1.316": "broken",
-    "2.1.317": "broken",
-    "2.1.318": "broken",
-    "2.1.319": "broken",
-    "2.1.321": "broken",
-    "2.1.322": "broken",
-    "2.1.323": "broken",
-    "2.1.324": "broken",
-    "2.1.325": "broken",
-    "2.1.326": "broken",
-    "2.1.327": "broken",
-    "2.1.328": "broken",
-    "2.1.329": "broken",
-    "2.1.330": "broken",
-    "2.1.331": "broken",
-    "2.1.332": "broken",
-    "2.1.333": "broken",
-    "2.1.334": "broken",
-    "2.1.335": "broken",
-    "2.1.336": "broken",
-    "2.1.337": "broken",
-    "2.1.339": "broken",
-    "2.1.340": "broken",
-    "2.1.341": "broken",
-    "2.1.345": "broken",
-    "2.1.346": "broken",
-    "2.1.347": "broken",
-    "2.1.348": "broken",
-    "2.1.349": "broken",
-    "2.1.350": "broken",
-    "2.1.351": "broken",
-    "2.1.352": "broken",
-    "2.1.353": "broken",
-    "2.1.354": "broken"
-   }
-  },
   "72957": {
-   "title": "Write turns the literal text \\uE010 into the character (no staff reply; #116688 names 2.1.349)",
+   "title": "\\u escapes in a file are turned into characters",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -116,7 +77,7 @@
    }
   },
   "88172": {
-   "title": "MCP tool added mid-session is missed when the server did not declare list changes",
+   "title": "A new MCP tool is missed mid-session",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -155,7 +116,7 @@
    }
   },
   "96693": {
-   "title": "SessionStart hook adds another copy of its variables at every resume",
+   "title": "Hook variables are copied at every resume",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -194,46 +155,7 @@
    }
   },
   "97299": {
-   "title": "headersHelper loses variables with SECRET in the name",
-   "results": {
-    "2.1.316": "broken",
-    "2.1.317": "broken",
-    "2.1.318": "broken",
-    "2.1.319": "broken",
-    "2.1.321": "broken",
-    "2.1.322": "broken",
-    "2.1.323": "broken",
-    "2.1.324": "broken",
-    "2.1.325": "broken",
-    "2.1.326": "broken",
-    "2.1.327": "broken",
-    "2.1.328": "broken",
-    "2.1.329": "broken",
-    "2.1.330": "broken",
-    "2.1.331": "broken",
-    "2.1.332": "broken",
-    "2.1.333": "broken",
-    "2.1.334": "broken",
-    "2.1.335": "broken",
-    "2.1.336": "broken",
-    "2.1.337": "broken",
-    "2.1.339": "broken",
-    "2.1.340": "broken",
-    "2.1.341": "broken",
-    "2.1.345": "broken",
-    "2.1.346": "broken",
-    "2.1.347": "broken",
-    "2.1.348": "broken",
-    "2.1.349": "broken",
-    "2.1.350": "broken",
-    "2.1.351": "broken",
-    "2.1.352": "broken",
-    "2.1.353": "broken",
-    "2.1.354": "broken"
-   }
-  },
-  "101420": {
-   "title": "StopFailure hooks are killed before they finish",
+   "title": "headersHelper gets empty SECRET variables",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -272,7 +194,7 @@
    }
   },
   "103055": {
-   "title": "plugin test output is cut off on a pipe, exit 0",
+   "title": "Plugin test report loses its end",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -310,8 +232,47 @@
     "2.1.354": "works"
    }
   },
+  "104161": {
+   "title": "An Agent SDK run drops a scheduled wakeup",
+   "results": {
+    "2.1.316": "broken",
+    "2.1.317": "broken",
+    "2.1.318": "broken",
+    "2.1.319": "broken",
+    "2.1.321": "broken",
+    "2.1.322": "broken",
+    "2.1.323": "broken",
+    "2.1.324": "broken",
+    "2.1.325": "broken",
+    "2.1.326": "broken",
+    "2.1.327": "broken",
+    "2.1.328": "broken",
+    "2.1.329": "broken",
+    "2.1.330": "broken",
+    "2.1.331": "broken",
+    "2.1.332": "broken",
+    "2.1.333": "broken",
+    "2.1.334": "broken",
+    "2.1.335": "broken",
+    "2.1.336": "broken",
+    "2.1.337": "broken",
+    "2.1.339": "broken",
+    "2.1.340": "broken",
+    "2.1.341": "broken",
+    "2.1.345": "broken",
+    "2.1.346": "broken",
+    "2.1.347": "broken",
+    "2.1.348": "broken",
+    "2.1.349": "broken",
+    "2.1.350": "broken",
+    "2.1.351": "broken",
+    "2.1.352": "broken",
+    "2.1.353": "broken",
+    "2.1.354": "broken"
+   }
+  },
   "104677": {
-   "title": "Allow rule denies a program named \"read\" with some flags",
+   "title": "An allowed program named \"read\" is refused with some flags",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -350,7 +311,7 @@
    }
   },
   "104826": {
-   "title": "Plain text from an mcp_tool hook never reaches Claude",
+   "title": "A hook's plain text never reaches Claude",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -389,7 +350,7 @@
    }
   },
   "106461": {
-   "title": "CLAUDE_CODE_GLOB_NO_IGNORE=false no longer hides gitignored files",
+   "title": "Glob returns gitignored files when it's told not to",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -428,7 +389,7 @@
    }
   },
   "107466": {
-   "title": "Read says an open PDF is password-protected when the PDF helper fails",
+   "title": "An open PDF is called password-protected",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -467,7 +428,7 @@
    }
   },
   "108113": {
-   "title": "With a mod on, tool calls whose id has a colon do not run",
+   "title": "Tool calls are skipped with a mod on",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -506,7 +467,7 @@
    }
   },
   "108287": {
-   "title": "Restarted MCP server is never asked for its tools again",
+   "title": "A restarted MCP server isn't asked for its tools",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -545,7 +506,7 @@
    }
   },
   "109252": {
-   "title": "plugin test --file loses the end of its report on a pipe",
+   "title": "plugin test --file loses the end of its report",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -583,47 +544,8 @@
     "2.1.354": "works"
    }
   },
-  "109779": {
-   "title": "--agent ignores the effort set in the agent file",
-   "results": {
-    "2.1.316": "broken",
-    "2.1.317": "broken",
-    "2.1.318": "broken",
-    "2.1.319": "broken",
-    "2.1.321": "broken",
-    "2.1.322": "broken",
-    "2.1.323": "broken",
-    "2.1.324": "broken",
-    "2.1.325": "broken",
-    "2.1.326": "broken",
-    "2.1.327": "broken",
-    "2.1.328": "broken",
-    "2.1.329": "broken",
-    "2.1.330": "broken",
-    "2.1.331": "broken",
-    "2.1.332": "broken",
-    "2.1.333": "broken",
-    "2.1.334": "broken",
-    "2.1.335": "broken",
-    "2.1.336": "broken",
-    "2.1.337": "broken",
-    "2.1.339": "broken",
-    "2.1.340": "broken",
-    "2.1.341": "broken",
-    "2.1.345": "broken",
-    "2.1.346": "broken",
-    "2.1.347": "broken",
-    "2.1.348": "broken",
-    "2.1.349": "broken",
-    "2.1.350": "broken",
-    "2.1.351": "broken",
-    "2.1.352": "broken",
-    "2.1.353": "broken",
-    "2.1.354": "broken"
-   }
-  },
   "110291": {
-   "title": "plugin validate rejects .ts imports that load fine",
+   "title": ".ts imports fail plugin validate",
    "results": {
     "2.1.316": "unclear",
     "2.1.317": "unclear",
@@ -662,7 +584,7 @@
    }
   },
   "113777": {
-   "title": "plugin validate passes a marketplace entry that cannot load",
+   "title": "Plugin validate passes an entry that can't load",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -701,7 +623,7 @@
    }
   },
   "114408": {
-   "title": "InstructionsLoaded hook in a plugin never runs under claude -p",
+   "title": "A plugin hook doesn't run under claude -p",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -739,47 +661,8 @@
     "2.1.354": "works"
    }
   },
-  "114451": {
-   "title": "MCP tool added while the server was starting is never offered",
-   "results": {
-    "2.1.316": "broken",
-    "2.1.317": "broken",
-    "2.1.318": "broken",
-    "2.1.319": "broken",
-    "2.1.321": "broken",
-    "2.1.322": "broken",
-    "2.1.323": "broken",
-    "2.1.324": "broken",
-    "2.1.325": "broken",
-    "2.1.326": "broken",
-    "2.1.327": "broken",
-    "2.1.328": "broken",
-    "2.1.329": "broken",
-    "2.1.330": "broken",
-    "2.1.331": "broken",
-    "2.1.332": "broken",
-    "2.1.333": "broken",
-    "2.1.334": "broken",
-    "2.1.335": "broken",
-    "2.1.336": "broken",
-    "2.1.337": "broken",
-    "2.1.339": "broken",
-    "2.1.340": "broken",
-    "2.1.341": "broken",
-    "2.1.345": "broken",
-    "2.1.346": "broken",
-    "2.1.347": "works",
-    "2.1.348": "works",
-    "2.1.349": "works",
-    "2.1.350": "works",
-    "2.1.351": "works",
-    "2.1.352": "works",
-    "2.1.353": "works",
-    "2.1.354": "works"
-   }
-  },
   "114454": {
-   "title": "Leftover plugin clones older than a day are never cleaned up",
+   "title": "Old plugin clones are never cleaned up",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -818,7 +701,7 @@
    }
   },
   "115124": {
-   "title": "marketplace add drops autoUpdate from settings",
+   "title": "Auto-update choice is lost when a marketplace is added again",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -857,7 +740,7 @@
    }
   },
   "116148": {
-   "title": "False \"GitHub rate limit exceeded\" notice",
+   "title": "A page about rate limits is taken for a rate limit",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -896,7 +779,7 @@
    }
   },
   "116688": {
-   "title": "Unicode escape in a Bash command is turned into the character",
+   "title": "\\u escapes in a command are turned into characters",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -935,7 +818,7 @@
    }
   },
   "116910": {
-   "title": "Hook if:\"Edit(path)\" blocks Edit but not Write",
+   "title": "A hook for Edit(path) lets Write through",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -974,7 +857,7 @@
    }
   },
   "117229": {
-   "title": "Finished answer lost when the reply after a tool is only thinking",
+   "title": "claude -p returns an empty answer",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -1013,7 +896,7 @@
    }
   },
   "117290": {
-   "title": "claude -p prints only the last of several text blocks",
+   "title": "claude -p keeps only the last piece of an answer",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -1052,7 +935,7 @@
    }
   },
   "117301": {
-   "title": "Whole tool input sent at once is wiped to {}",
+   "title": "Tool input sent all at once is lost",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -1090,47 +973,8 @@
     "2.1.354": "works"
    }
   },
-  "118452": {
-   "title": "Skills load from sibling folders listed only for access",
-   "results": {
-    "2.1.316": "works",
-    "2.1.317": "works",
-    "2.1.318": "works",
-    "2.1.319": "works",
-    "2.1.321": "works",
-    "2.1.322": "works",
-    "2.1.323": "works",
-    "2.1.324": "works",
-    "2.1.325": "works",
-    "2.1.326": "works",
-    "2.1.327": "works",
-    "2.1.328": "works",
-    "2.1.329": "works",
-    "2.1.330": "works",
-    "2.1.331": "works",
-    "2.1.332": "works",
-    "2.1.333": "works",
-    "2.1.334": "works",
-    "2.1.335": "works",
-    "2.1.336": "works",
-    "2.1.337": "works",
-    "2.1.339": "works",
-    "2.1.340": "works",
-    "2.1.341": "works",
-    "2.1.345": "works",
-    "2.1.346": "works",
-    "2.1.347": "works",
-    "2.1.348": "works",
-    "2.1.349": "broken",
-    "2.1.350": "broken",
-    "2.1.351": "broken",
-    "2.1.352": "broken",
-    "2.1.353": "broken",
-    "2.1.354": "broken"
-   }
-  },
-  "114451-removed": {
-   "title": "MCP tool removed mid-session is still offered (second half of #114451)",
+  "114451-added": {
+   "title": "An MCP tool added at startup is never offered",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",
@@ -1158,18 +1002,18 @@
     "2.1.341": "broken",
     "2.1.345": "broken",
     "2.1.346": "broken",
-    "2.1.347": "broken",
-    "2.1.348": "broken",
-    "2.1.349": "broken",
-    "2.1.350": "broken",
-    "2.1.351": "broken",
-    "2.1.352": "broken",
-    "2.1.353": "broken",
-    "2.1.354": "broken"
+    "2.1.347": "works",
+    "2.1.348": "works",
+    "2.1.349": "works",
+    "2.1.350": "works",
+    "2.1.351": "works",
+    "2.1.352": "works",
+    "2.1.353": "works",
+    "2.1.354": "works"
    }
   },
-  "104161-sdk": {
-   "title": "Agent SDK run drops a scheduled wakeup (string prompt)",
+  "114451-removed": {
+   "title": "A removed MCP tool is still offered to Claude",
    "results": {
     "2.1.316": "broken",
     "2.1.317": "broken",

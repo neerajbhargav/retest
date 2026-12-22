@@ -1,22 +1,156 @@
 #!/usr/bin/env node
-// Replays a Claude Code bug report against real releases, with a script standing in for Claude. See README.md.
-import fs from 'fs';import {run} from './lib/run.mjs';import {versions,latest,compare,publishedAt} from './lib/releases.mjs';import {bugs} from './bugs/all.mjs';
-const WORD={good:'works',bad:'broken','?':'unclear'};const [cmd,...args]=process.argv.slice(2);
-const need=id=>{if(!bugs[id]){console.error(`No test for "${id}". Run: node retest.mjs list`);process.exit(1)}return bugs[id]};
-const one=async(id,v)=>{let r=await run(v,need(id),{timeout:bugs[id].timeout});if(r.s==='?')r=await run(v,bugs[id],{timeout:bugs[id].timeout});return r};
-const say=(id,v,r)=>console.log(`#${id}  ${v.padEnd(8)} ${WORD[r.s].padEnd(8)} ${(r.ms/1000).toFixed(1).padStart(5)}s  ${(r.why||'').replace(/<system-reminder>[\s\S]*/,'').replace(/\s+/g,' ').trim().slice(0,160)}`);
-if(cmd==='list')for(const id in bugs)console.log(id.padEnd(20),bugs[id].title||'');
-else if(cmd==='check'){const [id,...vs]=args;need(id);for(const v of vs.length?vs:[latest])say(id,v,await one(id,v))}
-else if(cmd==='find'){
-  const [id,lo='2.1.316',hi=latest]=args;need(id);const V=versions;let a=V.indexOf(lo),b=V.indexOf(hi);if(a<0||b<0||a>=b){console.error('Give two published releases, older first.');process.exit(1)}
-  const t=async i=>{const r=await one(id,V[i]);say(id,V[i],r);return r.s};const A=await t(a),B=await t(b);
-  if(A===B||A==='?'||B==='?')console.log(`No change found: ${WORD[A]} on ${lo}, ${WORD[B]} on ${hi}.`);
-  else{while(b-a>1){let m=(a+b)>>1,s=await t(m);for(let k=m;s==='?'&&++k<b;){s=await t(k);m=k}if(s==='?')break;if(s===A)a=m;else b=m}
-    console.log(`\n#${id} is ${WORD[A]} on ${V[a]} and ${WORD[B]} from ${V[b]} (${publishedAt(V[b]).slice(0,10)}).${bugs[id].fix?` Anthropic named ${bugs[id].fix}.`:''}`)}}
-else if(cmd==='grid'){
-  const [lo='2.1.316',hi=latest,...ids]=args;const V=versions.filter(v=>compare(v,lo)>=0&&compare(v,hi)<=0),list=ids.length?ids:Object.keys(bugs).filter(i=>!/^104161/.test(i));list.forEach(need);const cells={},jobs=list.flatMap(id=>V.map(v=>[id,v]));
-  await Promise.all([1,2,3,4].map(async()=>{while(jobs.length){const [id,v]=jobs.shift();const r=await one(id,v);(cells[id]??={})[v]=r.s}}));
-  console.log(`${V[0]} to ${V.at(-1)}, one mark per release. X broken, . works, ? unclear\n`);for(const id of list)console.log(String(id).padEnd(18),V.map(v=>({good:'.',bad:'X','?':'?'})[cells[id][v]]).join(''),bugs[id].title||'');
-  fs.writeFileSync('results/last-grid.json',JSON.stringify({releases:V,cells},null,1))}
-else console.log('node retest.mjs list\nnode retest.mjs check <bug> [release ...]\nnode retest.mjs find <bug> [older release] [newer release]\nnode retest.mjs grid [from] [to] [bug ...]');
-process.exit(0);
+// Retest: does this Claude Code bug still happen?
+//
+//   node retest.mjs list                          every bug that has a test
+//   node retest.mjs check <bug> [release ...]     run it on these releases (default: the newest)
+//   node retest.mjs find <bug> [older] [newer]    search for the release where the answer changed
+//   node retest.mjs grid [from] [to] [bug ...]    every bug on every release
+//   node retest.mjs selftest                      check the tool against fixes Anthropic has already named
+//
+// To see how it works, read lib/run.mjs first and then any file in bugs/.
+
+import fs from 'node:fs';
+import { bugs, findBugs } from './lib/load-bugs.mjs';
+import { compareVersions, latest, publishedOn, versions } from './lib/releases.mjs';
+import { runBug } from './lib/run.mjs';
+
+const OLDEST = '2.1.316';
+const RUNS_AT_ONCE = 6;
+
+const [command, ...args] = process.argv.slice(2);
+const commands = { list, check, find, grid, selftest };
+
+if (!commands[command]) {
+  console.log(
+    fs
+      .readFileSync(new URL(import.meta.url), 'utf8')
+      .match(/^\/\/   .*$/gm)
+      .map((line) => line.slice(5))
+      .join('\n'),
+  );
+} else {
+  try {
+    await commands[command](...args);
+  } catch (error) {
+    console.error(error.message);
+    process.exit(1);
+  }
+}
+process.exit();
+
+function list() {
+  for (const bug of bugs) console.log(`${bug.id.padEnd(20)} ${bug.title}`);
+}
+
+async function check(id, ...releases) {
+  for (const bug of findBugs(id)) {
+    for (const version of releases.length ? releases : [latest]) await runAndPrint(bug, version);
+  }
+}
+
+/** Binary search. Needs the answer to be different at the two ends, and assumes it changed once in between. */
+async function find(id, older = OLDEST, newer = latest) {
+  let left = versions.indexOf(older);
+  let right = versions.indexOf(newer);
+  if (left < 0 || right < 0 || left >= right) throw new Error('Give two published releases, the older one first.');
+
+  for (const bug of findBugs(id)) {
+    const change = await findChange(bug, left, right);
+    if (!change) {
+      console.log(`\n#${bug.id}: no change found between ${older} and ${newer}.\n`);
+      continue;
+    }
+    const named = bug.namedFix ? ` Anthropic named ${bug.namedFix}.` : '';
+    console.log(
+      `\n#${bug.id} is ${change.before} on ${change.last} and ${change.after} from ${change.first} (${publishedOn(change.first)}).${named}\n`,
+    );
+  }
+}
+
+async function findChange(bug, left, right) {
+  const test = async (index) => (await runAndPrint(bug, versions[index])).verdict;
+  const before = await test(left);
+  const after = await test(right);
+  if (before === after || before === 'unclear' || after === 'unclear') return null;
+
+  while (right - left > 1) {
+    let middle = Math.floor((left + right) / 2);
+    let verdict = await test(middle);
+    // Some releases can't be tested, for example because the feature didn't exist yet. Try the next one.
+    while (verdict === 'unclear' && middle + 1 < right) verdict = await test(++middle);
+    if (verdict === 'unclear') break;
+    if (verdict === before) left = middle;
+    else right = middle;
+  }
+  return { before, after, last: versions[left], first: versions[right] };
+}
+
+async function grid(from = OLDEST, to = latest, ...ids) {
+  const releases = versions.filter(
+    (version) => compareVersions(version, from) >= 0 && compareVersions(version, to) <= 0,
+  );
+  const chosen = ids.length ? ids.flatMap(findBugs) : bugs.filter((bug) => !bug.slow);
+
+  const results = Object.fromEntries(chosen.map((bug) => [bug.id, {}]));
+  const waiting = chosen.flatMap((bug) => releases.map((version) => ({ bug, version })));
+  const worker = async () => {
+    for (let job = waiting.shift(); job; job = waiting.shift()) {
+      results[job.bug.id][job.version] = (await runUntilSure(job.bug, job.version)).verdict;
+    }
+  };
+  await Promise.all(Array.from({ length: RUNS_AT_ONCE }, worker));
+
+  const mark = { works: '.', broken: 'X', unclear: '?' };
+  console.log(`${releases[0]} to ${releases.at(-1)}, one mark per release. X broken, . works, ? unclear\n`);
+  for (const bug of chosen)
+    console.log(bug.id.padEnd(18), releases.map((version) => mark[results[bug.id][version]]).join(''), bug.title);
+
+  const report = {
+    tested: new Date().toISOString().slice(0, 10),
+    releases: Object.fromEntries(releases.map((version) => [version, publishedOn(version)])),
+    bugs: Object.fromEntries(chosen.map((bug) => [bug.id, { title: bug.title, results: results[bug.id] }])),
+  };
+  fs.writeFileSync(new URL('./results/last-grid.json', import.meta.url), JSON.stringify(report, null, 1));
+}
+
+/**
+ * For every fix Anthropic has named: is the bug there on the release before, and gone on that one? If the tool works,
+ * the answer is yes nearly every time. A no is either a wrong test or a fix that didn't work.
+ */
+async function selftest() {
+  const named = bugs.filter((bug) => bug.namedFix && !bug.slow);
+  const misses = [];
+  for (const bug of named) {
+    const before = await runAndPrint(bug, versions[versions.indexOf(bug.namedFix) - 1]);
+    const after = await runAndPrint(bug, bug.namedFix);
+    if (before.verdict !== 'broken' || after.verdict !== 'works') misses.push(`#${bug.id}`);
+  }
+  console.log(`\n${named.length - misses.length} of ${named.length} fixes start in the release Anthropic named.`);
+  if (misses.length) console.log(`Not ${misses.join(', ')}.`);
+}
+
+/**
+ * Runs a bug once, or twice if the first run was unclear. A bug that comes and goes sets `tries`: one failure is enough
+ * to call it broken, but one pass proves nothing.
+ */
+async function runUntilSure(bug, version) {
+  let result;
+  for (let tries = bug.tries ?? 1; tries > 0; tries--) {
+    result = await runBug(bug, version);
+    if (result.verdict === 'unclear') result = await runBug(bug, version);
+    if (result.verdict === 'broken') break;
+  }
+  return result;
+}
+
+async function runAndPrint(bug, version) {
+  const result = await runUntilSure(bug, version);
+  const seconds = `${(result.milliseconds / 1000).toFixed(1)}s`;
+  const note = result.note
+    .replace(/<system-reminder>[\s\S]*/, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160);
+  console.log(`#${bug.id}  ${version.padEnd(8)} ${result.verdict.padEnd(8)} ${seconds.padStart(6)}  ${note}`);
+  return result;
+}

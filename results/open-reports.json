@@ -1,0 +1,111 @@
+{
+ "tested": "2026-12-21",
+ "bugs": {
+  "16507": {
+   "title": "Glob doesn't look inside a linked folder",
+   "results": {
+    "2.0.45": "works",
+    "2.0.46": "works",
+    "2.0.47": "broken",
+    "2.0.49": "broken",
+    "2.1.0": "broken",
+    "2.1.200": "broken",
+    "2.1.354": "broken"
+   }
+  },
+  "97299": {
+   "title": "headersHelper gets empty SECRET variables",
+   "results": {
+    "2.1.237": "works",
+    "2.1.238": "broken",
+    "2.1.354": "broken"
+   }
+  },
+  "104677": {
+   "title": "An allowed program named \"read\" is refused with some flags",
+   "results": {
+    "2.1.305": "works",
+    "2.1.308": "works",
+    "2.1.309": "broken",
+    "2.1.354": "broken"
+   }
+  },
+  "106461": {
+   "title": "Glob returns gitignored files when it's told not to",
+   "results": {
+    "2.1.283": "broken",
+    "2.1.316": "broken",
+    "2.1.354": "broken"
+   }
+  },
+  "116148": {
+   "title": "A page about rate limits is taken for a rate limit",
+   "results": {
+    "2.1.114": "works",
+    "2.1.116": "broken",
+    "2.1.119": "broken",
+    "2.1.349": "broken",
+    "2.1.354": "broken"
+   }
+  },
+  "106461-narrower": {
+   "title": "Control for #106461: the same files with a narrower pattern",
+   "results": {
+    "2.1.283": "works",
+    "2.1.316": "works",
+    "2.1.354": "works"
+   }
+  },
+  "116148-code": {
+   "title": "Code with the word rate_limited is taken for a rate limit",
+   "results": {
+    "2.1.114": "works",
+    "2.1.118": "works",
+    "2.1.119": "broken",
+    "2.1.348": "broken",
+    "2.1.349": "works",
+    "2.1.354": "works"
+   }
+  },
+  "116148-title": {
+   "title": "A PR title about rate limits is taken for a rate limit",
+   "results": {
+    "2.1.114": "works",
+    "2.1.116": "broken",
+    "2.1.118": "broken",
+    "2.1.119": "works",
+    "2.1.354": "works"
+   }
+  },
+  "97299-user-server": {
+   "title": "Control for #97299: the same server added for the user, not the project",
+   "results": {
+    "2.1.237": "works",
+    "2.1.238": "works",
+    "2.1.354": "works"
+   }
+  }
+ },
+ "releases": {
+  "2.0.45": "2025-11-18",
+  "2.0.46": "2025-11-19",
+  "2.0.47": "2025-11-19",
+  "2.0.49": "2025-11-21",
+  "2.1.0": "2026-01-07",
+  "2.1.114": "2026-04-17",
+  "2.1.116": "2026-04-20",
+  "2.1.118": "2026-04-22",
+  "2.1.119": "2026-04-23",
+  "2.1.200": "2026-07-03",
+  "2.1.237": "2026-08-19",
+  "2.1.238": "2026-08-20",
+  "2.1.283": "2026-09-25",
+  "2.1.305": "2026-10-20",
+  "2.1.308": "2026-10-22",
+  "2.1.309": "2026-10-22",
+  "2.1.316": "2026-10-31",
+  "2.1.348": "2026-12-15",
+  "2.1.349": "2026-12-16",
+  "2.1.354": "2026-12-21"
+ }
+}
