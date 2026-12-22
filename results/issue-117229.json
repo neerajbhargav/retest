@@ -1,0 +1,86 @@
+{
+ "how": "The reporter's own Python stub, taken from the issue. Only the port and TAIL_MODE were changed.",
+ "runs": [
+  {
+   "release": "2.1.351",
+   "mode": "empty",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.351",
+   "mode": "thinking_only",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.351",
+   "mode": "control",
+   "answer_seen_in_stream": true,
+   "result": "Done.",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.352",
+   "mode": "empty",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.352",
+   "mode": "thinking_only",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.352",
+   "mode": "control",
+   "answer_seen_in_stream": true,
+   "result": "Done.",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.354",
+   "mode": "empty",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.354",
+   "mode": "thinking_only",
+   "answer_seen_in_stream": true,
+   "result": "",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  },
+  {
+   "release": "2.1.354",
+   "mode": "control",
+   "answer_seen_in_stream": true,
+   "result": "Done.",
+   "subtype": "success",
+   "is_error": false,
+   "exit": 0
+  }
+ ]
+}

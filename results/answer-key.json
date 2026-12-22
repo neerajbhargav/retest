@@ -1,0 +1,93 @@
+[
+ {
+  "issue": 105747,
+  "release_named_in_changelog": "2.1.333",
+  "last_broken": "2.1.332",
+  "first_release_that_works": "2.1.333",
+  "match": true
+ },
+ {
+  "issue": 117301,
+  "release_named_in_changelog": "2.1.352",
+  "last_broken": "2.1.351",
+  "first_release_that_works": "2.1.352",
+  "match": true
+ },
+ {
+  "issue": 112938,
+  "release_named_in_changelog": "2.1.334",
+  "last_broken": "2.1.333",
+  "first_release_that_works": "2.1.334",
+  "match": true
+ },
+ {
+  "issue": 104546,
+  "release_named_in_changelog": "2.1.334",
+  "last_broken": "2.1.333",
+  "first_release_that_works": "2.1.334",
+  "match": true
+ },
+ {
+  "issue": 87109,
+  "release_named_in_changelog": "2.1.347",
+  "last_broken": "2.1.346",
+  "first_release_that_works": "2.1.347",
+  "match": true
+ },
+ {
+  "issue": 87551,
+  "release_named_in_changelog": "2.1.318",
+  "last_broken": "2.1.317",
+  "first_release_that_works": "2.1.318",
+  "match": true
+ },
+ {
+  "issue": 80890,
+  "release_named_in_changelog": "2.1.333",
+  "last_broken": "2.1.332",
+  "first_release_that_works": "2.1.333",
+  "match": true
+ },
+ {
+  "issue": 44657,
+  "release_named_in_changelog": "2.1.347",
+  "last_broken": "2.1.346",
+  "first_release_that_works": "2.1.347",
+  "match": true
+ },
+ {
+  "issue": 26136,
+  "release_named_in_changelog": "2.1.47",
+  "last_broken": "2.1.45",
+  "first_release_that_works": "2.1.47",
+  "match": true
+ },
+ {
+  "issue": 26141,
+  "release_named_in_changelog": "2.1.47",
+  "last_broken": "2.1.45",
+  "first_release_that_works": "2.1.47",
+  "match": true
+ },
+ {
+  "issue": 25824,
+  "release_named_in_changelog": "2.1.47",
+  "last_broken": "2.1.45",
+  "first_release_that_works": "2.1.47",
+  "match": true
+ },
+ {
+  "issue": 101498,
+  "release_named_in_changelog": "2.1.334",
+  "last_broken": "2.1.333",
+  "first_release_that_works": "2.1.334",
+  "match": true
+ },
+ {
+  "issue": 111498,
+  "release_named_in_changelog": "2.1.334",
+  "last_broken": "2.1.333",
+  "first_release_that_works": "2.1.334",
+  "match": true
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "how": "The reporter's own repro.mjs with matching SDK and Claude Code versions, against the local stand-in.",
+ "claude_p": {
+  "2.1.291": "never fires",
+  "2.1.292": "fires",
+  "2.1.299": "fires",
+  "2.1.307": "fires",
+  "2.1.354": "fires"
+ },
+ "sdk_string_prompt": {
+  "2.1.299": "never fires",
+  "2.1.307": "never fires",
+  "2.1.316": "never fires",
+  "2.1.317": "never fires",
+  "2.1.318": "never fires",
+  "2.1.319": "never fires",
+  "2.1.321": "never fires",
+  "2.1.322": "never fires",
+  "2.1.323": "never fires",
+  "2.1.324": "never fires",
+  "2.1.325": "never fires",
+  "2.1.326": "never fires",
+  "2.1.327": "never fires",
+  "2.1.328": "never fires",
+  "2.1.329": "never fires",
+  "2.1.330": "never fires",
+  "2.1.331": "never fires",
+  "2.1.332": "never fires",
+  "2.1.333": "never fires",
+  "2.1.334": "never fires",
+  "2.1.335": "never fires",
+  "2.1.336": "never fires",
+  "2.1.337": "never fires",
+  "2.1.339": "never fires",
+  "2.1.340": "never fires",
+  "2.1.341": "never fires",
+  "2.1.345": "never fires",
+  "2.1.346": "never fires",
+  "2.1.347": "never fires",
+  "2.1.348": "never fires",
+  "2.1.349": "never fires",
+  "2.1.350": "never fires",
+  "2.1.351": "never fires",
+  "2.1.352": "never fires",
+  "2.1.353": "never fires",
+  "2.1.354": "never fires"
+ },
+ "sdk_input_kept_open": {
+  "2.1.354": "fires after 97 s"
+ },
+ "with_CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS_0": {
+  "2.1.354": "never fires"
+ }
+}

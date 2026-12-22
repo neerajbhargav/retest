@@ -1,0 +1,173 @@
+[
+ {
+  "issue": 117290,
+  "url": "https://github.com/anthropics/claude-code/issues/117290",
+  "problem": "claude -p prints only the last of several text blocks",
+  "release_named_by_anthropic": "2.1.352",
+  "first_release_that_works": "2.1.352",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 104826,
+  "url": "https://github.com/anthropics/claude-code/issues/104826",
+  "problem": "Plain text from an mcp_tool hook never reaches Claude",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 115124,
+  "url": "https://github.com/anthropics/claude-code/issues/115124",
+  "problem": "marketplace add drops autoUpdate from settings",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": "fixed"
+ },
+ {
+  "issue": 113777,
+  "url": "https://github.com/anthropics/claude-code/issues/113777",
+  "problem": "plugin validate passes a marketplace entry that cannot load",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 103055,
+  "url": "https://github.com/anthropics/claude-code/issues/103055",
+  "problem": "plugin test output is cut off on a pipe, exit 0",
+  "release_named_by_anthropic": "2.1.349",
+  "first_release_that_works": "2.1.349",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 108287,
+  "url": "https://github.com/anthropics/claude-code/issues/108287",
+  "problem": "Restarted MCP server is never asked for its tools again",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 108113,
+  "url": "https://github.com/anthropics/claude-code/issues/108113",
+  "problem": "With a mod on, tool calls whose id has a colon do not run",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 110291,
+  "url": "https://github.com/anthropics/claude-code/issues/110291",
+  "problem": "plugin validate rejects .ts imports that load fine",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 109252,
+  "url": "https://github.com/anthropics/claude-code/issues/109252",
+  "problem": "plugin test --file loses the end of its report on a pipe",
+  "release_named_by_anthropic": "2.1.349",
+  "first_release_that_works": "2.1.349",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 117301,
+  "url": "https://github.com/anthropics/claude-code/issues/117301",
+  "problem": "Whole tool input sent at once is wiped to {}",
+  "release_named_by_anthropic": "2.1.352",
+  "first_release_that_works": "2.1.352",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 88172,
+  "url": "https://github.com/anthropics/claude-code/issues/88172",
+  "problem": "MCP tool added mid-session is missed when the server did not declare list changes",
+  "release_named_by_anthropic": "2.1.346",
+  "first_release_that_works": "2.1.346",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 96693,
+  "url": "https://github.com/anthropics/claude-code/issues/96693",
+  "problem": "SessionStart hook adds another copy of its variables at every resume",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 107466,
+  "url": "https://github.com/anthropics/claude-code/issues/107466",
+  "problem": "Read says an open PDF is password-protected when the PDF helper fails",
+  "release_named_by_anthropic": "2.1.348",
+  "first_release_that_works": "2.1.348",
+  "verdict": "fixed",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 114408,
+  "url": "https://github.com/anthropics/claude-code/issues/114408",
+  "problem": "InstructionsLoaded hook in a plugin never runs under claude -p",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": "fixed"
+ },
+ {
+  "issue": 114454,
+  "url": "https://github.com/anthropics/claude-code/issues/114454",
+  "problem": "Leftover plugin clones older than a day are never cleaned up",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "fixed",
+  "user_answer_in_thread": "fixed"
+ },
+ {
+  "issue": 116688,
+  "url": "https://github.com/anthropics/claude-code/issues/116688",
+  "problem": "Unicode escape in a Bash command is turned into the character",
+  "release_named_by_anthropic": "2.1.349",
+  "first_release_that_works": "2.1.349",
+  "verdict": "fixed",
+  "user_answer_in_thread": "fixed"
+ },
+ {
+  "issue": 114451,
+  "url": "https://github.com/anthropics/claude-code/issues/114451",
+  "problem": "MCP tool added while the server was starting is never offered",
+  "release_named_by_anthropic": "2.1.347",
+  "first_release_that_works": "2.1.347",
+  "verdict": "half fixed",
+  "user_answer_in_thread": "half fixed"
+ },
+ {
+  "issue": 117229,
+  "url": "https://github.com/anthropics/claude-code/issues/117229",
+  "problem": "Finished answer lost when the reply after a tool is only thinking",
+  "release_named_by_anthropic": "2.1.352",
+  "first_release_that_works": null,
+  "verdict": "still broken",
+  "user_answer_in_thread": null
+ },
+ {
+  "issue": 104161,
+  "url": "https://github.com/anthropics/claude-code/issues/104161",
+  "problem": "Agent SDK run drops a scheduled wakeup (string prompt)",
+  "release_named_by_anthropic": "2.1.299",
+  "first_release_that_works": null,
+  "verdict": "still broken",
+  "user_answer_in_thread": null
+ }
+]
