@@ -2,6 +2,12 @@
 
 Does this Claude Code bug still happen? Retest replays a bug report against any released version of Claude Code, with a script standing in for Claude. It tells you which release broke it, which release fixed it, and whether the model or Claude Code was at fault. Nothing leaves your machine and no tokens are spent.
 
+<picture>
+  <source media="(max-width: 600px)" srcset="results/chart-phone.png">
+  <source media="(prefers-color-scheme: dark)" srcset="results/chart-dark.png">
+  <img src="results/chart-light.png" width="800" alt="19 bug fixes checked on 34 Claude Code releases, 2.1.316 to 2.1.354. Sixteen go from broken to working in the release Anthropic named. #117229, #104161 and #114451 are still broken on 2.1.354.">
+</picture>
+
 ```
 node retest.mjs list                                 # every bug that has a test
 node retest.mjs check 117229 2.1.354                 # does it still happen on this release?
